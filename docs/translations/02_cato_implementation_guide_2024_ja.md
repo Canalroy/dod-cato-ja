@@ -7,6 +7,7 @@
 > - **作成日／公開承認日**：2024年3月21日（v1.0、著者：Mark Smiley, Ph.D.）／ 2024年4月11日（一般公開承認：Cleared for Open Publication）
 > - **原文PDF**：[DoDCIO-ContinuousAuthorizationImplementationGuide.pdf](https://dodcio.defense.gov/Portals/0/Documents/Library/DoDCIO-ContinuousAuthorizationImplementationGuide.pdf)
 > - **注記**：原文の各章・表（Table 1 クロスウォーク、Table 2 の全47要件を含む）を忠実に日本語訳し、専門用語・関連規格には脚注で解説と公式参照先を付しています。
+> - **AI による作成・補助**：この文書は **AI または AI の補助を用いて作成・翻訳しています**。
 > - **免責事項**：本書は非公式の日本語訳であり、米国防総省（DoD/DoW）または米国政府の公式見解・承認ではありません。正確性が必要な場合は必ず上記原文 PDF をご参照ください。
 
 ---

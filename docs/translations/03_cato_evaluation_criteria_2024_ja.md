@@ -7,6 +7,7 @@
 > - **公開日**：2024年5月29日（全19頁、DISTRIBUTION STATEMENT A：一般公開承認・無制限配布）
 > - **原文PDF**：[cATO-EvaluationCriteria.pdf](https://dodcio.defense.gov/Portals/0/Documents/Library/cATO-EvaluationCriteria.pdf)
 > - **注記**：付録 D において、原文どおり **太字で強調された項目は cATO 申請パッケージとして提出が必須の文書または成果物（artifacts）** を示しています。専門用語・関連規程・ツール分類には脚注で解説と公式参照先を付しています。
+> - **AI による作成・補助**：この文書は **AI または AI の補助を用いて作成・翻訳しています**。
 > - **免責事項**：本書は非公式の日本語訳であり、米国防総省（DoD/DoW）または米国政府の公式見解・承認ではありません。正確性が必要な場合は必ず上記原文 PDF をご参照ください。
 
 ---
