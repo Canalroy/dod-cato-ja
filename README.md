@@ -39,10 +39,19 @@
 - **重複 Issue 防止**：変更ごとに一意のフィンガープリント（`<!-- watch-fingerprint: ... -->`）を Issue 本文に埋め込み、同一変更に対する Open Issue が既にある場合は重複起票しません。
 - **WAF / 一時障害耐性**：HTTP 403 / 5xx / タイムアウトや WAF の HTML チャレンジ画面を返された場合は「文書更新」と誤検知せず警告として記録します。URL が `404 Not Found` になった場合は URL 変更・削除の可能性があるため `watcher-warning` ラベルで通知します。
 
+> [!IMPORTANT]
+> **GitHub-hosted ランナー（`ubuntu-latest`）利用時の制約事項**
+> 米国防総省の WEB.mil（`dodcio.defense.gov` / `media.defense.gov` / `dowcio.war.gov` / `esd.whs.mil`）は、GitHub-hosted ランナーのクラウド IP 帯（Azure）からの自動リクエストに対して `HTTP 403` を返します（実測確認済み）。そのため、初期状態では定期 `schedule` トリガーをコメントアウトしています。
+>
+> 自動監視を稼働させる場合は、以下のいずれかの方式をご利用ください。
+> 1. **Self-Hosted Runner を利用する**：自宅 PC・社内サーバー等に GitHub Actions Self-Hosted Runner を登録し、リポジトリ変数 `WATCHER_RUNNER=self-hosted` を設定した上でワークフロー内の `schedule` を有効化する。
+> 2. **ローカル環境／定期ジョブから実行する**：通常回線から `python3 scripts/check_updates.py --sources watch/sources.json --baseline watch/baseline.json --create-issues --repo Canalroy/dod-cato-ja` を定期実行する（初回は `--update-baseline` を付与）。
+> 3. **AI エージェントのスケジュール実行（Antigravity `/schedule` 等）を利用する**：定期的に公式公開ライブラリ・検索結果を確認し、更新検知時に本リポジトリへ自動で Issue 起票する。
+
 ### 運用フロー（更新通知が来たら）
 1. リポジトリを **Watch** しておくと、`upstream-update` ラベル付き Issue が起票された際に GitHub 通知／メールが届きます。
 2. Issue に記載された更新対象 PDF／新規リンクを確認し、必要に応じて日本語訳やガイドを更新します。
-3. 翻訳更新が完了したら、GitHub Actions の **`Watch DoD cATO Official Documents`** を **`update_baseline = true`** で手動実行（`workflow_dispatch`）すると、`watch/baseline.json` が最新状態へ自動コミットされます。
+3. 翻訳更新が完了したら、Self-Hosted Runner またはローカル環境で `--update-baseline`（ワークフローの `update_baseline = true`）を実行し、`watch/baseline.json` を最新化します。
 
 ---
 

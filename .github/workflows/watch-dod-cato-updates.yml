@@ -1,9 +1,14 @@
 name: Watch DoD cATO Official Documents
 
 on:
-  schedule:
-    # 毎週月曜 09:00 JST (= 毎週月曜 00:00 UTC)
-    - cron: "0 0 * * 1"
+  # NOTE: DoD WEB.mil (defense.gov / war.gov / whs.mil) returns HTTP 403 to
+  # GitHub-hosted (Azure) runner IP ranges. Uncomment `schedule` after configuring
+  # a self-hosted runner (set repository variable WATCHER_RUNNER=self-hosted),
+  # or run `scripts/check_updates.py` from your own environment / cron.
+  #
+  # schedule:
+  #   # 毎週月曜 09:00 JST (= 毎週月曜 00:00 UTC)
+  #   - cron: "0 0 * * 1"
   workflow_dispatch:
     inputs:
       update_baseline:
@@ -21,7 +26,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  check-updates:
+  unit-tests:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -34,6 +39,18 @@ jobs:
 
       - name: Run unit tests
         run: python3 -m unittest discover -s tests -v
+
+  check-updates:
+    needs: unit-tests
+    runs-on: ${{ vars.WATCHER_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
       - name: Check U.S. DoD/DoW official documents
         env:
