@@ -1,0 +1,62 @@
+name: Watch DoD cATO Official Documents
+
+on:
+  schedule:
+    # 毎週月曜 09:00 JST (= 毎週月曜 00:00 UTC)
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+    inputs:
+      update_baseline:
+        description: "watch/baseline.json を最新状態に更新してコミットする（初回初期化・翻訳反映後用）"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: watch-dod-cato-updates
+  cancel-in-progress: false
+
+jobs:
+  check-updates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Check U.S. DoD/DoW official documents
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          ARGS=(
+            --sources watch/sources.json
+            --baseline watch/baseline.json
+            --bootstrap-if-uninitialized
+            --create-issues
+          )
+          if [ "${{ inputs.update_baseline }}" = "true" ]; then
+            ARGS+=(--update-baseline)
+          fi
+          python3 scripts/check_updates.py "${ARGS[@]}"
+
+      - name: Commit updated baseline (if initialized or explicitly requested)
+        run: |
+          if ! git diff --quiet watch/baseline.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add watch/baseline.json
+            git commit -m "chore(watch): update official document baseline"
+            git push
+          fi

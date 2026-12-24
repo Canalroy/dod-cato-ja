@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "description": "Tracked U.S. DoD/DoW cATO and related DevSecOps/RMF/SWFT official documents (Tier 1-4 + CIO Library portal)",
+  "sources": [
+    {
+      "id": "cato-memo-2022",
+      "tier": "Tier 1",
+      "title": "Memo: Continuous Authorization To Operate (cATO) (Feb 2022)",
+      "type": "pdf",
+      "url": "https://media.defense.gov/2022/Feb/03/2002932852/-1/-1/0/CONTINUOUS-AUTHORIZATION-TO-OPERATE.PDF",
+      "translation_path": "docs/translations/01_cato_memo_2022_ja.md"
+    },
+    {
+      "id": "cato-impl-guide",
+      "tier": "Tier 1",
+      "title": "DevSecOps Continuous Authorization Implementation Guide (v1.0, Apr 2024)",
+      "type": "pdf",
+      "url": "https://dodcio.defense.gov/Portals/0/Documents/Library/DoDCIO-ContinuousAuthorizationImplementationGuide.pdf",
+      "translation_path": "docs/translations/02_cato_implementation_guide_2024_ja.md"
+    },
+    {
+      "id": "cato-eval-criteria",
+      "tier": "Tier 1",
+      "title": "Continuous Authorization to Operate (cATO) Evaluation Criteria - DevSecOps Use Case (May 2024)",
+      "type": "pdf",
+      "url": "https://dodcio.defense.gov/Portals/0/Documents/Library/cATO-EvaluationCriteria.pdf",
+      "translation_path": "docs/translations/03_cato_evaluation_criteria_2024_ja.md"
+    },
+    {
+      "id": "devsecops-fundamentals",
+      "tier": "Tier 2",
+      "title": "DoD Enterprise DevSecOps Fundamentals (v2.5, Oct 2024)",
+      "type": "pdf",
+      "url": "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD%20Enterprise%20DevSecOps%20Fundamentals%20v2.5.pdf",
+      "translation_path": null
+    },
+    {
+      "id": "devsecops-activities-tools",
+      "tier": "Tier 2",
+      "title": "DevSecOps Fundamentals Guidebook: Activities & Tools",
+      "type": "pdf",
+      "url": "https://dodcio.defense.gov/Portals/0/Documents/Library/DevSecOpsTools-ActivitiesGuidebook.pdf",
+      "translation_path": null
+    },
+    {
+      "id": "devsecops-rd-cncf-k8s",
+      "tier": "Tier 2",
+      "title": "DoD Enterprise DevSecOps Reference Design: CNCF Kubernetes",
+      "type": "pdf",
+      "url": "https://dodcio.defense.gov/Portals/0/Documents/Library/DoD%20Enterprise%20DevSecOps%20Reference%20Design%20-%20CNCF%20Kubernetes%20w-DD1910_cleared_20211022.pdf",
+      "translation_path": null
+    },
+    {
+      "id": "devsecops-rd-multicluster-k8s",
+      "tier": "Tier 2",
+      "title": "DoD Enterprise DevSecOps Reference Design: CNCF Multi-Cluster Kubernetes",
+      "type": "pdf",
+      "url": "https://dodcio.defense.gov/Portals/0/Documents/Library/DoDReferenceDesign-CNCFMulti-ClusterKubernetes.pdf",
+      "translation_path": null
+    },
+    {
+      "id": "state-of-devsecops",
+      "tier": "Tier 2",
+      "title": "The State of DevSecOps Report (Mar 2025)",
+      "type": "pdf",
+      "url": "https://dodcio.defense.gov/Portals/0/Documents/Library/DevSecOpsStateOf.pdf",
+      "translation_path": null
+    },
+    {
+      "id": "dodi-8510-01",
+      "tier": "Tier 3",
+      "title": "DoDI 8510.01: Risk Management Framework (RMF) for DoD Systems",
+      "type": "pdf",
+      "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/851001p.pdf",
+      "translation_path": null
+    },
+    {
+      "id": "swp-rmf-integration",
+      "tier": "Tier 3",
+      "title": "Software Acquisition Pathway Integration with RMF",
+      "type": "pdf",
+      "url": "https://dodcio.defense.gov/Portals/0/Documents/Library/SWAPathwayIntegration-RMF.PDF",
+      "translation_path": null
+    },
+    {
+      "id": "cloud-security-playbook-vol1",
+      "tier": "Tier 3",
+      "title": "DoD Cloud Security Playbook Volume 1",
+      "type": "pdf",
+      "url": "https://dodcio.defense.gov/Portals/0/Documents/Library/CloudSecurityPlaybookVol1.pdf",
+      "translation_path": null
+    },
+    {
+      "id": "cloud-security-playbook-vol2",
+      "tier": "Tier 3",
+      "title": "DoD Cloud Security Playbook Volume 2",
+      "type": "pdf",
+      "url": "https://dodcio.defense.gov/Portals/0/Documents/Library/CloudSecurityPlaybookVol2.pdf",
+      "translation_path": null
+    },
+    {
+      "id": "sw-mod-impl-plan-fy25-26",
+      "tier": "Tier 3",
+      "title": "Software Modernization Implementation Plan Summary (FY25-26)",
+      "type": "pdf",
+      "url": "https://dodcio.defense.gov/Portals/0/Documents/Library/SW-Mod-I-Plan25-26.pdf",
+      "translation_path": null
+    },
+    {
+      "id": "memo-accelerating-secure-software",
+      "tier": "Tier 4",
+      "title": "Memo: Accelerating Secure Software (SWFT Initiative, May 2025)",
+      "type": "pdf",
+      "url": "https://dodcio.defense.gov/Portals/0/Documents/Library/Memo-AcceleratingSecureSoftware.pdf",
+      "translation_path": null
+    },
+    {
+      "id": "swft-rfi-summary",
+      "tier": "Tier 4",
+      "title": "Software Fast Track (SWFT) RFI Combined Summary (Dec 2025)",
+      "type": "pdf",
+      "url": "https://dowcio.war.gov/Portals/0/Documents/Library/SWFT-RFI-Combined-Summary.pdf",
+      "translation_path": null
+    },
+    {
+      "id": "dowi-8430-01",
+      "tier": "Tier 4",
+      "title": "DoWI 8430.01: Accelerated Mission Software (Sep 2026)",
+      "type": "pdf",
+      "url": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/843001p.pdf",
+      "translation_path": null
+    },
+    {
+      "id": "dod-cio-library",
+      "tier": "Portal",
+      "title": "DoD/DoW CIO Library (cATO / DevSecOps / SWFT / Software Modernization Links)",
+      "type": "cio_library_html",
+      "url": "https://dodcio.defense.gov/library/",
+      "translation_path": "docs/overview_guide.md",
+      "keywords": [
+        "cato",
+        "continuous authorization",
+        "continuous authority",
+        "devsecops",
+        "software fast track",
+        "swft",
+        "accelerating secure software",
+        "8430.01",
+        "8510.01",
+        "software modernization",
+        "cloud security playbook",
+        "reciprocity"
+      ]
+    }
+  ]
+}
